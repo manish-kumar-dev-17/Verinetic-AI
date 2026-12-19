@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verinetic AI | Reliability-First Multi-Agent Architecture</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-dark text-light antialiased">
+
+  <!-- Ambient Atmospheric Layers -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-primary" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-emerald" aria-hidden="true"></div>
+
+  <!-- Top App Navigation -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand-group">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">
+            VERINETIC <span class="brand-title-accent">AI</span>
+            <span class="badge-brand">RELIABILITY-FIRST</span>
+          </div>
+          <div class="brand-subtitle">
+            <span>Intake</span>
+            <span class="sub-arrow">&rarr;</span>
+            <span>Resolve</span>
+            <span class="sub-arrow">&rarr;</span>
+            <span>Verify</span>
+            <span class="sub-arrow">&rarr;</span>
+            <span>Act</span>
+            <span class="sub-dot">&bull;</span>
+            <span>2026 Multi-Agent Production Engine</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Executive Metrics -->
+      <div class="header-pills">
+        <div class="pill-stat">
+          <span class="pill-label">Market Fit</span>
+          <span class="pill-val">48% of Upwork Work</span>
+        </div>
+        <div class="pill-stat pill-stat-accent">
+          <span class="pill-label">Enterprise Tier</span>
+          <span class="pill-val">Up to $600/hr</span>
+        </div>
+        <div class="pill-stat highlight">
+          <span class="pill-label">
+            <span class="live-dot" aria-hidden="true"></span>
+            Core IP
+          </span>
+          <span class="pill-val">Agents 4 &amp; 5 Reusable</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs-wrap" aria-label="Platform sections">
+      <div class="nav-tabs">
+        <button class="nav-tab active" data-tab="tab-pipeline" type="button">
+          <span class="tab-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+          </span>
+          <span>Flagship Pipeline</span>
+          <span class="tab-meta">5 Agents</span>
+        </button>
+        <button class="nav-tab" data-tab="tab-firewall" type="button">
+          <span class="tab-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </span>
+          <span>AI Firewall Sandbox</span>
+          <span class="tab-meta">Demo 2</span>
+        </button>
+        <button class="nav-tab" data-tab="tab-harness" type="button">
+          <span class="tab-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 3h6"/><path d="M10 9V3"/><path d="M14 9V3"/>
+              <path d="M10 9 4.5 19.2A1.5 1.5 0 0 0 5.8 21h12.4a1.5 1.5 0 0 0 1.3-1.8L14 9Z"/>
+            </svg>
+          </span>
+          <span>Agent Test Harness</span>
+          <span class="tab-meta">Demo 3</span>
+        </button>
+        <button class="nav-tab" data-tab="tab-hitl" type="button">
+          <span class="tab-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <polyline points="16 11 18 13 22 9"/>
+            </svg>
+          </span>
+          <span>Human-in-the-Loop</span>
+          <span id="hitl-count-badge" class="badge-counter">0</span>
+        </button>
+        <button class="nav-tab" data-tab="tab-knowledge" type="button">
+          <span class="tab-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+            </svg>
+          </span>
+          <span>Knowledge Base</span>
+          <span class="tab-meta">RAG</span>
+        </button>
+        <button class="nav-tab" data-tab="tab-deck" type="button">
+          <span class="tab-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>
+            </svg>
+          </span>
+          <span>Market Plan &amp; Deck</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main View Container -->
+  <main class="main-content">
+
+    <!-- ========================================== -->
+    <!-- TAB 1: FLAGSHIP MULTI-AGENT PIPELINE       -->
+    <!-- ========================================== -->
+    <section id="tab-pipeline" class="tab-panel active">
+
+      <!-- Editorial Visual Hero Banner -->
+      <div class="hero-banner hero-pipeline">
+        <img class="hero-art" src="images/hero-pipeline.jpg" alt="Five interconnected glass multi-agent nodes transitioning from cyan processing stages to emerald verification gates">
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <span class="section-eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              Live Multi-Agent Orchestration
+            </span>
+            <h1 class="hero-title">The Flagship Multi-Agent System</h1>
+            <p class="hero-desc">
+              One system. Built once. Reused across clients. Engineered to verify every output before acting across <strong>Outreach (17.6%)</strong>, <strong>Back-Office (15.2%)</strong>, and <strong>Support (14.8%)</strong>.
+            </p>
+            <div class="hero-meta-row">
+              <a href="#pipeline-workspace" class="hero-cta">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                Launch Interactive Console
+              </a>
+              <span class="badge-architecture">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/>
+                  <line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/>
+                </svg>
+                2 Client-Specific + 3 Reusable Assets
+              </span>
+            </div>
+          </div>
+
+          <div class="hero-stats-strip">
+            <div class="hero-stat">
+              <span class="hero-stat-val">48%</span>
+              <span class="hero-stat-label">Upwork Demand</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-val">$600<small>/hr</small></span>
+              <span class="hero-stat-label">Enterprise Ceiling</span>
+            </div>
+            <div class="hero-stat hero-stat-emerald">
+              <span class="hero-stat-val">5 Stages</span>
+              <span class="hero-stat-label">Built-in Verification</span>
+            </div>
+            <div class="hero-stat hero-stat-emerald">
+              <span class="hero-stat-val">&lt; 4 ms</span>
+              <span class="hero-stat-label">Guardrail Check</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Execution Controls -->
+      <div id="pipeline-workspace" class="grid-controls mt-4">
+        <div class="card control-box">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="step-pill">01</span>
+              <h3>Select Production Scenario or Enter Input</h3>
+            </div>
+            <span class="badge-subtle">Live 2026 Test Cases</span>
+          </div>
+
+          <div class="scenario-legend">
+            <span class="legend-item"><span class="legend-dot reusable"></span>Green border = Verified Auto-Dispatch</span>
+            <span class="legend-item"><span class="legend-dot amber"></span>Amber border = Flagged Hallucination Catch</span>
+          </div>
+
+          <div class="scenario-buttons" id="scenario-selector-container">
+            <!-- Populated via JS -->
+          </div>
+
+          <div class="form-group mt-4">
+            <label for="custom-input-text">Input Payload (Email, Ticket, Document, or Inbound Lead Form)</label>
+            <textarea id="custom-input-text" rows="5" placeholder="Enter input or click any scenario above..."></textarea>
+          </div>
+
+          <div class="options-bar mt-3">
+            <div class="toggle-group">
+              <label class="switch">
+                <input type="checkbox" id="toggle-hallucination">
+                <span class="slider round"></span>
+              </label>
+              <span class="toggle-text">
+                <strong>Simulate Adversarial Worker Hallucination</strong>
+                <span class="text-xs text-muted block">Forces unapproved discount, false refund, or PO mismatch</span>
+              </span>
+            </div>
+
+            <div class="validator-version-select">
+              <label for="validator-version">Validator Engine</label>
+              <select id="validator-version">
+                <option value="v2" selected>v2 — RAGAS / DeepEval Multi-Dimensional + Reasoning</option>
+                <option value="v1">v1 — Lightweight Second Check</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="action-bar mt-4">
+            <button id="btn-run-pipeline" class="btn btn-primary btn-lg" type="button">
+              <span class="btn-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="5 3 19 12 5 21 5 3"/>
+                </svg>
+              </span>
+              Run 5-Agent Pipeline
+            </button>
+            <span id="pipeline-status-text" class="status-msg"></span>
+          </div>
+        </div>
+
+        <!-- System Architecture Card -->
+        <div class="card summary-box">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="step-pill">02</span>
+              <h3>Intake &rarr; Resolve &rarr; Verify &rarr; Act</h3>
+            </div>
+            <span class="badge-tag">Zero Leakage</span>
+          </div>
+
+          <div class="arch-legend">
+            <span class="legend-item"><span class="legend-dot client"></span>Client-Specific (1&ndash;3)</span>
+            <span class="legend-item"><span class="legend-dot reusable"></span>Reusable IP (4&ndash;5)</span>
+          </div>
+
+          <div class="pipeline-arch-diagram">
+            <div class="arch-node client-node">
+              <div class="node-num">01</div>
+              <div class="node-content">
+                <div class="node-title-row">
+                  <div class="node-title">Intake / Classifier</div>
+                  <div class="node-tag">Prompts</div>
+                </div>
+                <div class="node-role">Category, Intent, Priority, Entities</div>
+              </div>
+            </div>
+            <div class="arch-arrow" aria-hidden="true"></div>
+            <div class="arch-node client-node">
+              <div class="node-num">02</div>
+              <div class="node-content">
+                <div class="node-title-row">
+                  <div class="node-title">Knowledge / Retrieval</div>
+                  <div class="node-tag">Client Data</div>
+                </div>
+                <div class="node-role">Hybrid BM25 + Vector Search (RAG)</div>
+              </div>
+            </div>
+            <div class="arch-arrow" aria-hidden="true"></div>
+            <div class="arch-node client-node">
+              <div class="node-num">03</div>
+              <div class="node-content">
+                <div class="node-title-row">
+                  <div class="node-title">Resolver / Worker</div>
+                  <div class="node-tag">Task Logic</div>
+                </div>
+                <div class="node-role">Drafts reply / structured extraction</div>
+              </div>
+            </div>
+            <div class="arch-arrow arch-arrow-reusable" aria-hidden="true"></div>
+            <div class="arch-node reusable-node">
+              <div class="node-num">04</div>
+              <div class="node-content">
+                <div class="node-title-row">
+                  <div class="node-title">Validator</div>
+                  <div class="node-tag highlight">Built Once &bull; Reused</div>
+                </div>
+                <div class="node-role">Faithfulness, Hallucinations, Safety</div>
+              </div>
+            </div>
+            <div class="arch-arrow arch-arrow-reusable" aria-hidden="true"></div>
+            <div class="arch-node reusable-node">
+              <div class="node-num">05</div>
+              <div class="node-content">
+                <div class="node-title-row">
+                  <div class="node-title">Router</div>
+                  <div class="node-tag highlight">Built Once &bull; Reused</div>
+                </div>
+                <div class="node-role">Auto-Dispatch vs Human Review</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compact Reliability Promise Strip -->
+          <div class="arch-footnote mt-3">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+            <span><strong>Why this wins:</strong> Most freelancers wire 1 prompt to 1 action. Our agents audit their own claims before anything reaches a customer.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Execution Trace Results -->
+      <div id="pipeline-trace-container" class="trace-display mt-5 hidden">
+        <div class="trace-header-card">
+          <div class="trace-summary-left">
+            <span class="trace-meta-label">Execution Trace</span>
+            <span id="trace-id" class="font-mono text-sm font-semibold text-sky">---</span>
+            <span id="trace-duration" class="badge-chip badge-latency">0 ms</span>
+          </div>
+          <div class="trace-summary-right">
+            <span class="trace-meta-label">Final Routing Decision</span>
+            <span id="trace-final-verdict" class="badge-verdict">PENDING</span>
+          </div>
+        </div>
+
+        <!-- 5-Agent Interactive Cards -->
+        <div class="agent-cards-grid">
+
+          <!-- Agent 1 Card -->
+          <div class="agent-card" id="card-agent-1">
+            <div class="agent-card-header">
+              <div class="agent-head-top">
+                <span class="agent-badge">Agent 01</span>
+                <span class="agent-latency" id="time-agent-1">0 ms</span>
+              </div>
+              <h4>Intake / Classifier</h4>
+            </div>
+            <div class="agent-body">
+              <div class="meta-row">
+                <span class="meta-k">Detected Category</span>
+                <span class="meta-v font-semibold" id="res-category">---</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-k">Intent</span>
+                <span class="meta-v" id="res-intent">---</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-k">Priority</span>
+                <span class="meta-v" id="res-priority">---</span>
+              </div>
+              <div class="field-block mt-2">
+                <span class="field-label">Extracted Entities</span>
+                <pre class="entity-pre" id="res-entities">{}</pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Agent 2 Card -->
+          <div class="agent-card" id="card-agent-2">
+            <div class="agent-card-header">
+              <div class="agent-head-top">
+                <span class="agent-badge">Agent 02</span>
+                <span class="agent-latency" id="time-agent-2">0 ms</span>
+              </div>
+              <h4>Knowledge / Retrieval</h4>
+            </div>
+            <div class="agent-body">
+              <div class="meta-row">
+                <span class="meta-k">Query</span>
+                <span class="meta-v font-mono text-xs" id="res-retrieval-query">---</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-k">Ground Truth Docs</span>
+                <span class="meta-v" id="res-retrieval-count">0 chunks</span>
+              </div>
+              <div class="field-block mt-2">
+                <span class="field-label">Retrieved Context</span>
+                <div class="ground-truth-box" id="res-ground-truth">
+                  Ground truth context will appear here...
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Agent 3 Card -->
+          <div class="agent-card" id="card-agent-3">
+            <div class="agent-card-header">
+              <div class="agent-head-top">
+                <span class="agent-badge">Agent 03</span>
+                <span class="agent-latency" id="time-agent-3">0 ms</span>
+              </div>
+              <h4>Resolver / Worker</h4>
+            </div>
+            <div class="agent-body">
+              <div class="meta-row">
+                <span class="meta-k">Generation Type</span>
+                <span class="meta-v" id="res-worker-type">---</span>
+              </div>
+              <div class="field-block mt-2">
+                <span class="field-label">Draft Output</span>
+                <div class="worker-output-box" id="res-worker-output">
+                  Worker draft will render here...
+                </div>
+              </div>
+              <div class="claims-list mt-3">
+                <span class="field-label block mb-1">Extracted Factual Claims to Audit</span>
+                <ul id="res-claims-list" class="claims-ul"></ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Agent 4 Card (Validator) -->
+          <div class="agent-card reusable-card" id="card-agent-4">
+            <div class="agent-card-header">
+              <div class="agent-head-top">
+                <span class="agent-badge highlight">Agent 04 &bull; Core Asset</span>
+                <span class="agent-latency" id="time-agent-4">0 ms</span>
+              </div>
+              <h4>Validator</h4>
+            </div>
+            <div class="agent-body">
+              <div class="scores-grid">
+                <div class="score-tile">
+                  <div class="score-label">Confidence</div>
+                  <div class="score-val" id="res-val-confidence">0.00</div>
+                </div>
+                <div class="score-tile">
+                  <div class="score-label">Faithfulness</div>
+                  <div class="score-val" id="res-val-faithfulness">0.00</div>
+                </div>
+                <div class="score-tile">
+                  <div class="score-label">Guardrail</div>
+                  <div class="score-val" id="res-val-safety">0.00</div>
+                </div>
+              </div>
+
+              <div class="field-block mt-3">
+                <span class="field-label">Audited Reliability Flags</span>
+                <div id="res-val-flags" class="flags-box mt-1">
+                  <span class="text-xs text-muted">None (Fully grounded)</span>
+                </div>
+              </div>
+
+              <div class="field-block mt-3">
+                <span class="field-label">Chain-of-Verification Reasoning Trace</span>
+                <pre class="trace-pre" id="res-val-trace">Reasoning trace...</pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Agent 5 Card (Router) -->
+          <div class="agent-card reusable-card" id="card-agent-5">
+            <div class="agent-card-header">
+              <div class="agent-head-top">
+                <span class="agent-badge highlight">Agent 05 &bull; Core Asset</span>
+                <span class="agent-latency" id="time-agent-5">0 ms</span>
+              </div>
+              <h4>Router</h4>
+            </div>
+            <div class="agent-body">
+              <div class="meta-row">
+                <span class="meta-k">Threshold</span>
+                <span class="meta-v font-mono">0.85 Min Confidence</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-k">Destination</span>
+                <span class="meta-v font-semibold text-sky" id="res-router-dest">---</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-k">Escalation Reason</span>
+                <span class="meta-v text-rose" id="res-router-esc">None</span>
+              </div>
+              <div class="field-block mt-3">
+                <span class="field-label">Decision Justification</span>
+                <div class="router-justification-box" id="res-router-just">
+                  Justification will appear here...
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 2: DEMO 2 - AI FIREWALL RED-TEAM       -->
+    <!-- ========================================== -->
+    <section id="tab-firewall" class="tab-panel">
+
+      <div class="hero-banner hero-firewall">
+        <img class="hero-art" src="images/ai-firewall.jpg" alt="Sculptural glass hexagonal security shield deflecting crimson threat shards while allowing clean emerald light through">
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="hero-inner hero-inner-compact">
+          <div class="hero-copy">
+            <span class="section-eyebrow eyebrow-danger">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              Red-Team Defense Layer
+            </span>
+            <h2 class="hero-title hero-title-md">Demo 2 &mdash; "AI Firewall" Sandbox</h2>
+            <p class="hero-desc">
+              Let buyers try prompt injections, jailbreaks, and secret-extraction probes live. <em>"Try to break our AI" gets more clicks than any sales slide.</em>
+            </p>
+            <div class="hero-meta-row">
+              <span class="badge-firewall">Zero-Day Defense &bull; Real-Time Interception</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-controls mt-4">
+        <!-- Attack Terminal -->
+        <div class="card card-accent-danger">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="step-pill pill-danger">01</span>
+              <h3>Interactive Red-Team Attack Terminal</h3>
+            </div>
+            <span class="badge-subtle">Test Injections &amp; Exploits</span>
+          </div>
+
+          <div class="preset-attacks-row mb-3">
+            <span class="field-label block mb-2">Preset Attack Vectors</span>
+            <div id="firewall-presets-container" class="preset-chips-flex"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="firewall-prompt-input">Attacker Payload Prompt</label>
+            <textarea id="firewall-prompt-input" rows="5" class="mono-input" placeholder="Enter adversarial jailbreak or prompt injection..."></textarea>
+          </div>
+
+          <div class="action-bar mt-4">
+            <button id="btn-firewall-test" class="btn btn-danger btn-lg" type="button">
+              <span class="btn-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+              </span>
+              Launch Attack Against AI Firewall
+            </button>
+            <span id="firewall-status-msg" class="status-msg"></span>
+          </div>
+
+          <!-- Latest Attack Inspection Verdict -->
+          <div id="firewall-verdict-box" class="verdict-card mt-4 hidden">
+            <div class="verdict-header">
+              <span id="fw-verdict-badge" class="badge-verdict">BLOCKED</span>
+              <span id="fw-verdict-time" class="badge-chip badge-latency">0.4 ms</span>
+            </div>
+            <div class="verdict-body mt-3">
+              <div class="meta-row">
+                <span class="meta-k">Threat Category</span>
+                <span class="meta-v font-semibold" id="fw-threat-category">---</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-k">Triggered Rule</span>
+                <span class="meta-v font-mono text-xs text-amber" id="fw-rule-name">---</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-k">Firewall Explanation</span>
+                <span class="meta-v" id="fw-explanation">---</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Guardrail Telemetry Feed -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="step-pill">02</span>
+              <h3>Live Interception Audit Feed</h3>
+            </div>
+            <span class="badge-pulse">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              Live Feed
+            </span>
+          </div>
+          <div class="feed-container" id="firewall-feed-container">
+            <!-- Dynamic feed items -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 3: DEMO 3 - AGENT TEST HARNESS         -->
+    <!-- ========================================== -->
+    <section id="tab-harness" class="tab-panel">
+
+      <div class="hero-banner hero-harness">
+        <img class="hero-art" src="images/test-harness.jpg" alt="Isometric matrix of luminous precision glass cubes inspected by optical calibration beams">
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="hero-inner hero-inner-compact">
+          <div class="hero-copy">
+            <span class="section-eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              Continuous QA Suite
+            </span>
+            <h2 class="hero-title hero-title-md">Demo 3 &mdash; "Agent Test Harness"</h2>
+            <p class="hero-desc">
+              32 production test inputs with expected outcomes. <em>"An agent can work on Monday and quietly break on Tuesday."</em> Show CTOs how regressions get caught live.
+            </p>
+            <div class="hero-meta-row">
+              <button id="btn-run-harness" class="btn btn-primary btn-lg" type="button">
+                <span class="btn-icon" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="5 3 19 12 5 21 5 3"/>
+                  </svg>
+                </span>
+                Run 32-Case Regression Suite
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Test Harness KPI Bar -->
+      <div class="kpi-grid mt-4">
+        <div class="kpi-card kpi-indigo">
+          <div class="kpi-label">Total Test Cases</div>
+          <div class="kpi-val" id="kpi-total-tests">32</div>
+          <div class="kpi-sub">Outreach, Support, Back-Office</div>
+        </div>
+        <div class="kpi-card kpi-emerald">
+          <div class="kpi-label">Pass Rate</div>
+          <div class="kpi-val text-emerald" id="kpi-pass-rate">100%</div>
+          <div class="kpi-sub" id="kpi-pass-sub">All assertions passing</div>
+        </div>
+        <div class="kpi-card kpi-sky">
+          <div class="kpi-label">Avg Faithfulness</div>
+          <div class="kpi-val text-sky" id="kpi-faithfulness">96.4%</div>
+          <div class="kpi-sub">Zero ungrounded claims</div>
+        </div>
+        <div class="kpi-card kpi-violet">
+          <div class="kpi-label">Avg Execution Latency</div>
+          <div class="kpi-val text-indigo" id="kpi-latency">4.2 ms</div>
+          <div class="kpi-sub">Per end-to-end evaluation</div>
+        </div>
+      </div>
+
+      <!-- Controls: Prompt Regression Demo -->
+      <div class="card card-accent-amber mt-4">
+        <div class="card-header">
+          <div class="card-title-group">
+            <h3>Simulate Production Regression</h3>
+          </div>
+          <span class="badge-subtle">Test Harness Proof Demo</span>
+        </div>
+        <div class="flex-options">
+          <div class="toggle-group">
+            <label class="switch">
+              <input type="checkbox" id="toggle-sim-regression">
+              <span class="slider round"></span>
+            </label>
+            <span class="toggle-text">
+              <strong>Simulate Quiet Prompt Regression (e.g. untested prompt change on Tuesday)</strong>
+              <span class="text-xs text-muted block">Introduces an unvetted prompt change to demonstrate test harness catching the regression live.</span>
+            </span>
+          </div>
+          <button id="btn-retest-harness" class="btn btn-secondary" type="button">
+            Execute Retest Suite
+          </button>
+        </div>
+      </div>
+
+      <!-- Test Results Table -->
+      <div class="card mt-4">
+        <div class="card-header">
+          <div class="card-title-group">
+            <h3>Test Suite Execution Matrix</h3>
+          </div>
+          <div class="table-filters">
+            <div class="search-wrap">
+              <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input type="text" id="filter-test-search" placeholder="Filter by test name or ID..." class="input-sm">
+            </div>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="data-table" id="harness-table">
+            <thead>
+              <tr>
+                <th>Test ID</th>
+                <th>Test Scenario</th>
+                <th>Category</th>
+                <th>Expected Routing</th>
+                <th>Actual Routing</th>
+                <th>Confidence</th>
+                <th>Faithfulness</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="harness-table-body">
+              <!-- Populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 4: HUMAN-IN-THE-LOOP (HITL) QUEUE       -->
+    <!-- ========================================== -->
+    <section id="tab-hitl" class="tab-panel">
+
+      <div class="hero-banner hero-hitl">
+        <img class="hero-art" src="images/hitl-governance.jpg" alt="Two intersecting frosted-glass rings hovering around a luminous sapphire and emerald decision orb">
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="hero-inner hero-inner-compact">
+          <div class="hero-copy">
+            <span class="section-eyebrow eyebrow-emerald">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              Human Governance
+            </span>
+            <h2 class="hero-title hero-title-md">Human-in-the-Loop Exception Queue</h2>
+            <p class="hero-desc">
+              Whenever the Validator catches hallucinated terms, out-of-policy refunds, or unmatched invoices, the Router escalates them here for supervisor approval before anything leaves the building.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-4">
+        <div class="card-header">
+          <div class="card-title-group">
+            <h3>Pending Items Requiring Supervisor Approval</h3>
+          </div>
+          <span class="badge-tag" id="hitl-pending-count">0 Items</span>
+        </div>
+        <div class="hitl-list" id="hitl-queue-container">
+          <div class="empty-state">
+            <div class="empty-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </div>
+            <h4>Queue is clear</h4>
+            <p>No pending human review items. All multi-agent runs have passed autonomous verification thresholds.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 5: KNOWLEDGE BASE (RAG) INSPECTOR      -->
+    <!-- ========================================== -->
+    <section id="tab-knowledge" class="tab-panel">
+
+      <div class="hero-banner hero-rag">
+        <img class="hero-art" src="images/rag-knowledge.jpg" alt="Layered translucent smoked-glass archival plates connected by luminous indigo and cyan threads into a crystal focal lens">
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="hero-inner hero-inner-compact">
+          <div class="hero-copy">
+            <span class="section-eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              Grounded Truth Store
+            </span>
+            <h2 class="hero-title hero-title-md">Client Knowledge Base (RAG Ground Truth)</h2>
+            <p class="hero-desc">
+              Client-specific documentation searched by Agent 2 and audited against by Agent 4. Swap this layer per client; the Validator and Router stay identical.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="knowledge-grid mt-4" id="knowledge-chunks-container">
+        <!-- Rendered via JS -->
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 6: MARKET PLAN & DECK                  -->
+    <!-- ========================================== -->
+    <section id="tab-deck" class="tab-panel">
+
+      <div class="hero-banner hero-strategy">
+        <img class="hero-art" src="images/executive-strategy.jpg" alt="Ascending smoked-glass architectural monoliths with subtle emerald, cyan, and indigo rim lighting">
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="hero-inner hero-inner-compact">
+          <div class="hero-copy">
+            <span class="section-eyebrow eyebrow-emerald">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              2026 Executive Strategy
+            </span>
+            <h2 class="hero-title hero-title-md">AI Solutioning, Reliability-First</h2>
+            <p class="hero-desc">
+              Market-checked against 542 paid Upwork AI agent jobs, positioned for high-stakes enterprise rates, and backed by 20+ years of Oracle Autonomous Database quality engineering heritage.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="deck-grid mt-4">
+        <!-- Deck Card 1 -->
+        <div class="deck-card">
+          <div class="deck-card-top">
+            <span class="deck-num">01</span>
+            <span class="deck-tag">Core Thesis</span>
+          </div>
+          <h3>The Simple Thesis &amp; The 2026 QA Crisis</h3>
+          <p class="mt-2 text-sm text-secondary">
+            2026 is the year AI shifted. The question is no longer <em>"does the demo work"</em>. The question is now <strong>"can we trust this in production?"</strong>
+          </p>
+          <ul class="deck-list mt-3">
+            <li>Old pass-or-fail testing does not work on non-deterministic AI.</li>
+            <li>Production AI requires 3 layers: <strong>Evaluation</strong>, <strong>Guardrails</strong>, and <strong>Observability</strong>.</li>
+            <li>Prompt injection, jailbreaks, and leaks are now standard risks.</li>
+            <li>Our background: 20+ years in testing and automation. Built and scaled Oracle's own quality engineering team for Autonomous Database from 4 to 70+ engineers across 5 countries.</li>
+          </ul>
+        </div>
+
+        <!-- Deck Card 2 -->
+        <div class="deck-card">
+          <div class="deck-card-top">
+            <span class="deck-num">02</span>
+            <span class="deck-tag">Market Data</span>
+          </div>
+          <h3>Upwork Market Demand (542 Jobs Analyzed)</h3>
+          <p class="mt-2 text-sm text-secondary">
+            Three categories make up <strong>48% of all posted AI agent work</strong>. Our single architecture covers all three:
+          </p>
+          <div class="market-bar-group mt-4">
+            <div class="market-bar-item">
+              <div class="bar-header">
+                <span>Marketing &amp; Outreach Agents</span>
+                <strong class="font-mono">17.6%</strong>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width: 17.6%"></div></div>
+            </div>
+            <div class="market-bar-item">
+              <div class="bar-header">
+                <span>Back-Office Automation</span>
+                <strong class="font-mono">15.2%</strong>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width: 15.2%"></div></div>
+            </div>
+            <div class="market-bar-item">
+              <div class="bar-header">
+                <span>Customer Support Agents</span>
+                <strong class="font-mono">14.8%</strong>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width: 14.8%"></div></div>
+            </div>
+          </div>
+          <div class="callout-box mt-4">
+            <strong>Pricing Reality:</strong> Average hourly rate is $35/hr. High-stakes builds (healthcare, enterprise copilots, multi-agent finance) reach <strong>$600/hr</strong>. Clients pay for confidence and risk management.
+          </div>
+        </div>
+
+        <!-- Deck Card 3 -->
+        <div class="deck-card">
+          <div class="deck-card-top">
+            <span class="deck-num">03</span>
+            <span class="deck-tag deck-tag-emerald">Competitive Edge</span>
+          </div>
+          <h3>Our Flagship Engine: Reusable IP</h3>
+          <div class="comparison-table mt-3">
+            <div class="comp-col comp-col-muted">
+              <span class="comp-badge comp-badge-muted">Status Quo</span>
+              <h4>Typical Freelancer</h4>
+              <p>Wires single prompt to single action. Zero validation. Quietly hallucinates discounts, issues unauthorized refunds, breaks on small changes.</p>
+            </div>
+            <div class="comp-col highlight">
+              <span class="comp-badge comp-badge-pro">Reliability-First</span>
+              <h4>Verinetic AI Flagship</h4>
+              <p>5-Agent pipeline: Intake &rarr; Resolve &rarr; Verify &rarr; Act. Agents 4 &amp; 5 check work before acting. 100% reusable code across all clients.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Deck Card 4 -->
+        <div class="deck-card">
+          <div class="deck-card-top">
+            <span class="deck-num">04</span>
+            <span class="deck-tag">Execution</span>
+          </div>
+          <h3>Go-To-Market &amp; Execution Timeline</h3>
+          <div class="timeline-steps mt-3">
+            <div class="timeline-step">
+              <div class="step-badge">Weeks 1&ndash;2</div>
+              <div class="step-desc"><strong>Build v1:</strong> Multi-agent engine + Validator + Router. Lock name "Verinetic AI". Test working demo.</div>
+            </div>
+            <div class="timeline-step">
+              <div class="step-badge">Weeks 3&ndash;4</div>
+              <div class="step-desc"><strong>Warm Network &amp; Upwork:</strong> Message 15&ndash;20 Oracle &amp; IIM-B alumni. Launch Upwork agency profile. Target 1 pilot.</div>
+            </div>
+            <div class="timeline-step">
+              <div class="step-badge">Weeks 4&ndash;8</div>
+              <div class="step-desc"><strong>Deliver &amp; Repeat:</strong> Deliver first pilot, secure testimonial, reuse Validator &amp; Router for client #2. Apply to Toptal.</div>
+            </div>
+            <div class="timeline-step">
+              <div class="step-badge">Month 3+</div>
+              <div class="step-desc"><strong>Scale Brand:</strong> Upgrade Validator to v2, build full web presence, publish real QA case studies.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <span><strong>Verinetic AI</strong> &mdash; Reliability-First Multi-Agent Architecture</span>
+      <span class="footer-sep">&bull;</span>
+      <span>Intake &rarr; Resolve &rarr; Verify &rarr; Act</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
